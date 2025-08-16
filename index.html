@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Timetable Scheduler PWA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0ea5e9">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>📅 Timetable Scheduler</h1>
+    <p>Upload Subjects Excel, define day slots per class (Teaching/Break/Lunch), generate, and download.</p>
+  </header>
+
+  <main class="container card">
+    <section class="grid">
+      <div>
+        <h2>1) Upload Subjects Excel</h2>
+        <input type="file" id="fileInput" accept=".xlsx,.xls" />
+        <p class="hint">Sheet name: <b>Subjects</b></p>
+        <details>
+          <summary>Format</summary>
+          <pre class="code">School Name | Program | Year | Semester | Section | Subject Code | Subject Name | Faculty Name | Hours/Week</pre>
+        </details>
+      </div>
+      <div>
+        <h2>2) Define Day Slots (per class)</h2>
+        <div id="timingsContainer" class="timings"></div>
+      </div>
+      <div>
+        <h2>3) Generate & Download</h2>
+        <button id="runBtn" disabled>Generate Timetables</button>
+        <div id="status" class="status"></div>
+        <button id="downloadBtn" disabled>Download Excel Output</button>
+      </div>
+    </section>
+
+    <section id="preview" class="preview"></section>
+  </main>
+
+  <footer class="container">
+    <p>Fully slot-driven. Scheduler respects only Teaching slots; Break/Lunch are blocked.</p>
+  </footer>
+</body>
+</html>
